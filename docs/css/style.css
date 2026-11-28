@@ -1,0 +1,105 @@
+:root {
+  --bg: #0b1020;
+  --panel: rgba(18, 24, 46, 0.85);
+  --panel2: rgba(28, 36, 64, 0.9);
+  --accent: #6bc5ff;
+  --accent2: #ff6b9d;
+  --text: #eaf0ff;
+  --muted: #9aa8cc;
+  --danger: #ff6b6b;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; height: 100%; overflow: hidden; background: var(--bg); color: var(--text); font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+#app { position: fixed; inset: 0; }
+#canvas-container { position: absolute; inset: 0; }
+canvas { display: block; width: 100%; height: 100%; }
+.overlay { position: absolute; z-index: 10; pointer-events: none; }
+.overlay > * { pointer-events: auto; }
+
+.panel {
+  background: var(--panel);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 14px;
+  padding: 12px 14px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.35);
+}
+
+/* Lobby */
+#lobby {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  background: radial-gradient(1200px 800px at 50% 30%, #1a2350, #0b1020);
+  z-index: 30;
+}
+.lobby-card { width: min(420px, 92vw); text-align: center; }
+.lobby-card h1 { margin: 0 0 6px; font-size: 28px; }
+.lobby-card p { color: var(--muted); margin: 0 0 18px; }
+.lobby-card input {
+  width: 100%; padding: 12px 14px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.12);
+  background: rgba(0,0,0,0.3); color: var(--text); font-size: 15px; margin-bottom: 10px;
+}
+.btn {
+  display: inline-block; width: 100%; padding: 12px 14px; border-radius: 10px; border: none;
+  background: linear-gradient(135deg, var(--accent), #4a90e2); color: #0b1020; font-weight: 700;
+  cursor: pointer; font-size: 15px; margin-bottom: 8px;
+}
+.btn.secondary { background: rgba(255,255,255,0.08); color: var(--text); }
+.btn.danger { background: var(--danger); color: #fff; }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.row { display: flex; gap: 8px; }
+.row .btn { flex: 1; }
+
+/* HUD */
+#hud-top {
+  top: 12px; left: 12px; right: 12px; display: flex; justify-content: space-between; align-items: flex-start; gap: 10px;
+}
+.room-info { font-size: 13px; }
+.room-info .title { font-weight: 700; font-size: 15px; }
+.room-info .sub { color: var(--muted); font-size: 12px; }
+#player-list { min-width: 180px; max-width: 220px; }
+#player-list h3 { margin: 0 0 6px; font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+#player-list ul { list-style: none; padding: 0; margin: 0; }
+#player-list li { display: flex; align-items: center; gap: 8px; padding: 4px 0; font-size: 13px; }
+.dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+
+#chat {
+  position: absolute; bottom: 12px; left: 12px; width: min(360px, 46vw); max-height: 40vh;
+  display: flex; flex-direction: column; gap: 6px;
+}
+#chat-messages {
+  flex: 1; overflow-y: auto; max-height: 200px; padding: 6px 8px; font-size: 13px;
+  background: rgba(0,0,0,0.25); border-radius: 10px;
+}
+#chat-messages .msg { padding: 2px 0; word-wrap: break-word; }
+#chat-messages .msg .name { font-weight: 700; }
+#chat-input-row { display: flex; gap: 6px; }
+#chat-input {
+  flex: 1; padding: 8px 10px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.12);
+  background: rgba(0,0,0,0.3); color: var(--text); font-size: 13px;
+}
+#chat-send { width: auto; padding: 8px 12px; }
+
+#controls-hint {
+  position: absolute; bottom: 12px; right: 12px; font-size: 12px; color: var(--muted);
+}
+
+/* Joystick */
+#joystick {
+  position: absolute; bottom: 24px; right: 24px; width: 120px; height: 120px;
+  border-radius: 50%; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12);
+  display: none; touch-action: none;
+}
+#joystick .knob {
+  position: absolute; left: 50%; top: 50%; width: 46px; height: 46px; margin-left: -23px; margin-top: -23px;
+  border-radius: 50%; background: rgba(107,197,255,0.5); border: 2px solid rgba(107,197,255,0.9);
+}
+@media (pointer: coarse) { #joystick { display: block; } }
+
+#toast {
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  background: rgba(0,0,0,0.7); padding: 10px 16px; border-radius: 10px; display: none; z-index: 40;
+}
+
+.loading { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,0.6); z-index: 35; color: var(--text); font-size: 18px; }
+.hidden { display: none !important; }

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>3D Social Room</title>
+<link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+<div id="app">
+  <div id="canvas-container"></div>
+
+  <div id="lobby" class="overlay">
+    <div class="lobby-card panel">
+      <h1>3D Social Room</h1>
+      <p>Create a private room or join with an invite link.</p>
+      <input id="name-input" type="text" placeholder="Your name" maxlength="24" />
+      <div class="row">
+        <button id="create-btn" class="btn">Create Room</button>
+      </div>
+      <div id="join-section" class="hidden">
+        <input id="room-input" type="text" placeholder="Room ID" />
+        <input id="token-input" type="text" placeholder="Invite token" />
+        <button id="join-btn" class="btn secondary">Join Room</button>
+      </div>
+      <button id="toggle-join" class="btn secondary">Join with ID & Token</button>
+    </div>
+  </div>
+
+  <div id="loading" class="loading hidden">Connecting…</div>
+
+  <div id="hud" class="overlay hidden">
+    <div id="hud-top">
+      <div class="panel room-info">
+        <div class="title" id="room-title">Room</div>
+        <div class="sub" id="room-sub">—</div>
+      </div>
+      <div class="panel" id="player-list">
+        <h3>Players (<span id="player-count">0</span>/10)</h3>
+        <ul id="player-ul"></ul>
+      </div>
+    </div>
+
+    <div id="chat" class="panel">
+      <div id="chat-messages"></div>
+      <div id="chat-input-row">
+        <input id="chat-input" type="text" placeholder="Say something…" maxlength="500" />
+        <button id="chat-send" class="btn">Send</button>
+      </div>
+    </div>
+
+    <div id="controls-hint">WASD move · Shift run · Space jump · 1-5 emotes · Wheel zoom</div>
+    <div id="customize-panel" class="panel" style="position:absolute;top:12px;right:260px;display:none;flex-direction:column;gap:6px;min-width:200px;">
+      <h3 style="margin:0;font-size:13px;color:var(--muted);">Customize</h3>
+      <label style="font-size:12px;">Clothing <input type="color" id="cust-color" value="#6bc5ff"></label>
+      <label style="font-size:12px;">Hair <input type="color" id="cust-hair" value="#5a3825"></label>
+      <label style="font-size:12px;">Skin <input type="color" id="cust-skin" value="#ffd9b3"></label>
+      <button id="cust-apply" class="btn" style="padding:6px 10px;font-size:12px;">Apply</button>
+    </div>
+    <button id="cust-toggle" class="btn secondary" style="position:absolute;top:12px;right:190px;width:auto;padding:6px 10px;font-size:12px;">Customize</button>
+    <div id="emote-row" style="position:absolute;bottom:52px;right:12px;display:flex;gap:6px;flex-wrap:wrap;max-width:40vw;justify-content:flex-end;">
+      <button class="btn secondary emote-btn" data-emote="wave" style="width:auto;padding:6px 10px;font-size:12px;">Wave</button>
+      <button class="btn secondary emote-btn" data-emote="dance" style="width:auto;padding:6px 10px;font-size:12px;">Dance</button>
+      <button class="btn secondary emote-btn" data-emote="sit" style="width:auto;padding:6px 10px;font-size:12px;">Sit</button>
+      <button class="btn secondary emote-btn" data-emote="happy" style="width:auto;padding:6px 10px;font-size:12px;">Happy</button>
+      <button class="btn secondary emote-btn" data-emote="sleeping" style="width:auto;padding:6px 10px;font-size:12px;">Sleep</button>
+    </div>
+
+    <div id="joystick"><div class="knob"></div></div>
+  </div>
+
+  <div id="toast"></div>
+</div>
+
+<script src="./vendor/colyseus.js"></script>
+<script type="module" src="./js/main.js"></script>
+</body>
+</html>
