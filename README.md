@@ -1,5 +1,9 @@
 # 3D Multiplayer Social Room — First Playable Prototype
 
+Live demo (static frontend): https://sagar-9614.github.io/3d-social-room/
+
+Repository: https://github.com/Sagar-9614/3d-social-room
+
 Browser-based 3D social room (Three.js + Colyseus). First milestone: create/join rooms, real-time movement sync, chat, player list, owner kick.
 
 ## Tech
