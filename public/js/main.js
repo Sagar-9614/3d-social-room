@@ -2,6 +2,12 @@ import { SceneController } from './scene.js';
 import { Controls } from './controls.js';
 import { NetClient } from './net.js';
 
+let NetImpl = NetClient;
+if (window.FIREBASE_CONFIG && window.FIREBASE_CONFIG.apiKey && !String(window.FIREBASE_CONFIG.apiKey).startsWith('YOUR')) {
+  const m = await import('./net_firebase.js');
+  NetImpl = m.FirebaseNet;
+}
+
 const container = document.getElementById('canvas-container');
 const scene = new SceneController(container);
 const controls = new Controls(document.getElementById('joystick'));
@@ -10,7 +16,7 @@ const params = new URLSearchParams(location.search);
 const initialRoom = params.get('room');
 const initialToken = params.get('token');
 
-const net = new NetClient(`${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}`);
+const net = new NetImpl();
 
 let localSessionId = null;
 let localName = '';

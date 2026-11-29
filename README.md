@@ -43,6 +43,15 @@ The room creator is host (crown). Host sees a "Kick" button next to other player
 ## Max players
 10 per room (server-enforced via Colyseus maxClients).
 
+## Serverless mode (GitHub Pages + Firebase)
+
+To run without your own backend on GitHub Pages:
+
+1. Create a Firebase project and enable Anonymous Auth + Realtime Database.
+2. Put your config in `public/index.html` (`window.FIREBASE_CONFIG`).
+3. Rebuild/copy `public/` to `docs/` and push to GitHub.
+4. GitHub Pages will use Firebase for room state sync.
+
 ## Not yet implemented
 - Rapier physics (movement is kinematic on a plane)
 - PostgreSQL / Redis persistence
